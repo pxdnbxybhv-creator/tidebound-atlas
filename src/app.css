@@ -1,0 +1,25 @@
+html,body{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#b8c9c5}
+body{font-family:"Noto Serif SC","Songti SC","STSong",serif;color:#172c2c;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+#app{position:relative;isolation:isolate;width:100%;height:100%;height:100dvh;overflow:hidden}
+#tide-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;background:#b8c9c5}
+#tide-viewport canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}
+#tide-viewport canvas:active{cursor:grabbing}
+#tide-viewport[data-mode=chart] canvas{cursor:crosshair}
+#tide-interface{position:absolute;inset:0;z-index:5;pointer-events:none}
+.tide-camera-controls{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:3px;background:rgba(239,234,219,.91);border-radius:22px;padding:3px;box-shadow:0 2px 13px #263b3a24;border:1px solid #576c6566}
+.tide-camera-controls[hidden]{display:none}
+.tide-camera-controls button{font:inherit;color:#24433c;min-width:37px;height:37px;padding:0 8px;border:0;background:none;border-radius:18px;cursor:pointer;touch-action:manipulation}
+.tide-camera-controls button:hover,.tide-camera-controls button:focus-visible{background:#d4dfd1;outline:1px solid #6a8a7a}
+.tide-camera-controls button:active{background:#c6d3c5}
+.tide-camera-controls .tide-zoom{font-family:system-ui,sans-serif;font-size:20px;line-height:1}
+.tide-camera-controls .tide-home{font-size:12px;letter-spacing:.06em;min-width:47px}
+@media(pointer:coarse){.tide-camera-controls{border-radius:26px}.tide-camera-controls button{min-width:44px;height:44px;border-radius:22px}}
+.tide-feedback{position:absolute;z-index:6;left:50%;top:30%;transform:translate(-50%,-50%);max-width:min(82%,340px);padding:.7em 1.2em;border-radius:6px;background:#213d38eb;color:#fff9e6;text-align:center;font-size:14px;line-height:1.65;box-shadow:0 4px 20px #152b2666;pointer-events:none;opacity:0;transition:opacity .18s ease}
+.tide-feedback[data-show=true]{opacity:1}
+.tide-loading{position:absolute;z-index:8;inset:0;display:grid;place-content:center;place-items:center;gap:14px;background:#d4e0d8;color:#2f5549;text-align:center;font-size:16px;letter-spacing:.14em;pointer-events:none}
+.tide-loading[hidden]{display:none}
+.tide-loading::before{content:"";height:30px;width:30px;border:1px solid #90a89c;border-top-color:#426958;border-radius:50%;animation:tide-spin 1.1s linear infinite}
+.tide-loading[data-error=true]::before{animation:none;border-radius:7px;border-color:#ad7059}
+@keyframes tide-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tide-feedback{transition:none}.tide-loading::before{animation:none}}
